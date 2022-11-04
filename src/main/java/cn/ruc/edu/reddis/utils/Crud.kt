@@ -49,7 +49,7 @@ fun stringManipulate() {
 
 fun listManipulate() {
 
-    println("================")
+    println("======listManipulate==========")
     val client = ConnectUtils.getClient()
 
     // remove all the data
