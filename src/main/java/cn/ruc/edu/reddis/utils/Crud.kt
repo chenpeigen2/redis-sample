@@ -1,6 +1,7 @@
 package cn.ruc.edu.reddis.utils
 
 //https://blog.csdn.net/dayuiicghaid/article/details/125680456
+//https://javadoc.io/doc/redis.clients/jedis/latest/index.html
 fun stringManipulate() {
     val client = ConnectUtils.getClient()
 
