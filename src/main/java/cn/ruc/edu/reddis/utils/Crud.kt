@@ -1,5 +1,6 @@
 package cn.ruc.edu.reddis.utils
 
+//https://blog.csdn.net/dayuiicghaid/article/details/125680456
 fun stringManipulate() {
     val client = ConnectUtils.getClient()
 
@@ -82,7 +83,76 @@ fun listManipulate() {
 }
 
 
+fun setManipulate() {
+    println("======setManipulate==========")
+    val client = ConnectUtils.getClient()
+
+    client.flushDB()
+
+    // add the value to the set
+    client.sadd("sets", "e1", "e2", "e3", "e4", "e5", "e6")
+
+    // get all values store in that set
+    println(client.smembers("sets"))
+
+    // remove the spec values
+    client.srem("sets", "e1", "e2")
+
+    // random delete one value in the sets
+    client.spop("sets")
+
+    // get the count in the set
+    println(client.smembers("sets"))
+
+    // whether the value is in the set
+    println(client.sismember("sets", "e4"))
+
+    // move a value from a set to another
+    client.smove("sets1", "sets1", "e4")
+
+    // 交-并-差
+    client.sinter("sets1", "sets2")
+    client.sunion("sets1", "sets2")
+    client.sdiff("sets1", "sets2")
+}
+
+fun hashManipulate() {
+    println("======hashManipulate==========")
+    val client = ConnectUtils.getClient()
+
+    client.flushDB()
+
+    val m = hashMapOf<String, String>()
+    m["key1"] = "value1"
+    m["key2"] = "value2"
+    m["key3"] = "value3"
+    m["key4"] = "value4"
+
+    // set the hash
+    client.hmset("xa", m)
+    client.hset("xa1", m)
+
+    // get the data
+    println(client.hkeys("xa"))
+    println(client.hvals("xa"))
+    println(client.hgetAll("xa"))
+    println(client.hget("xa", "key1"))
+    println(client.hmget("xa", "key1", "key2"))
+
+    // delete the data
+    client.hdel("xa", "key1")
+
+    // whether the key exists
+    println(client.hexists("xa", "key1"))
+
+    // execute the len
+    println(client.hlen("xa"))
+}
+
+
 fun main() {
     stringManipulate()
     listManipulate()
+    setManipulate()
+    hashManipulate()
 }
