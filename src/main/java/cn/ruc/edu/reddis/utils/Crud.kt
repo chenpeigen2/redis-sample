@@ -1,6 +1,6 @@
 package cn.ruc.edu.reddis.utils
 
-fun main() {
+fun stringManipulate() {
     val client = ConnectUtils.getClient()
 
     // clear all the data
@@ -40,4 +40,49 @@ fun main() {
     println(client.mget("key1", "key2"))
     client.del("key1", "key2")
 
+    client.flushDB()
+
+    // set the key-value if key not exist
+    client.setnx("key1", "value1")
+}
+
+
+fun listManipulate() {
+
+    println("================")
+    val client = ConnectUtils.getClient()
+
+    // remove all the data
+    client.flushDB()
+
+    // push the data
+    client.lpush("collections", "A", "B", "C", "D", "E", "F")
+    client.lpush("collections", "G")
+
+    println(client.lindex("collections", 1)) // get the top stack value
+    // so means to G
+
+
+    // get the list from the range
+    println(client.lrange("collections", 0, -1))
+
+    // delete the spec item range values
+    client.ltrim("collections", 0, 3)
+    println(client.lrange("collections", 0, -1))
+
+    // left handed pop up a value
+    println(client.lpop("collections"))
+    println(client.lrange("collections", 0, -1))
+
+    // get the length
+    println(client.llen("collections"))
+
+    // right-handed pop
+    println(client.rpop("collections"))
+}
+
+
+fun main() {
+    stringManipulate()
+    listManipulate()
 }
