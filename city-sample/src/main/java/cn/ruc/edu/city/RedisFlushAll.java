@@ -7,9 +7,13 @@ import com.lambdaworks.redis.RedisURI;
 public class RedisFlushAll {
 
 	public static void main(String[] args) {
-		RedisClient redisClient = new RedisClient(RedisURI.create("redis://127.0.0.1:6379"));
-		RedisConnection<String, String> connection = redisClient.connect();
-		connection.flushall();
+		RedisURI url = RedisURI.create("redis://127.0.0.1:6379");
+		url.setPassword("password");
+		RedisClient redisClient = RedisClient.create(url);
+
+		var connection = redisClient.connect();
+
+		connection.flushCommands();
 		connection.close();
 		redisClient.shutdown();
 

@@ -5,7 +5,6 @@ import java.io.FileReader;
 import java.io.IOException;
 
 import com.lambdaworks.redis.RedisClient;
-import com.lambdaworks.redis.RedisConnection;
 import com.lambdaworks.redis.RedisURI;
 
 public class RedisImport {
@@ -16,8 +15,11 @@ public class RedisImport {
         BufferedReader br = null;
         String line = "";
         String cvsSplitBy = ",";
-        RedisClient redisClient = new RedisClient(RedisURI.create("redis://127.0.0.1:6379"));
-        RedisConnection<String, String> connection = redisClient.connect();
+
+        RedisURI url = RedisURI.create("redis://127.0.0.1:6379");
+        url.setPassword("password");
+        RedisClient redisClient = RedisClient.create(url);
+        var connection = redisClient.connect();
 
         try {
 
@@ -25,7 +27,8 @@ public class RedisImport {
             while ((line = br.readLine()) != null) {
 
                 String[] city = line.split(cvsSplitBy);
-                connection.set(city[0].replace("\"", ""), city[8].replace("\"", ""));
+
+//                connection.set(city[0].replace("\"", ""), city[8].replace("\"", ""));
             }
 
         } catch (IOException e) {
@@ -39,8 +42,6 @@ public class RedisImport {
                 }
             }
         }
-
-        connection.close();
         redisClient.shutdown();
 
     }
