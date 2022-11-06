@@ -1,4 +1,4 @@
-package cn.ruc.edu.reddis.utils
+package cn.ruc.edu.city.reddis.utils
 
 //https://blog.csdn.net/dayuiicghaid/article/details/125680456
 //https://javadoc.io/doc/redis.clients/jedis/latest/index.html

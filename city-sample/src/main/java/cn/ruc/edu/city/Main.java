@@ -1,4 +1,4 @@
-package cn.ruc.edu;
+package cn.ruc.edu.city;
 
 public class Main {
     public static void main(String[] args) {
