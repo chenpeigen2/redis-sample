@@ -6,7 +6,11 @@ import java.io.IOException;
 
 import com.lambdaworks.redis.RedisClient;
 import com.lambdaworks.redis.RedisURI;
+import com.lambdaworks.redis.api.sync.RedisCommands;
 
+/**
+ * https://zhuanlan.zhihu.com/p/143044609
+ */
 public class RedisImport {
 
     public static void main(String[] args) {
@@ -28,7 +32,13 @@ public class RedisImport {
 
                 String[] city = line.split(cvsSplitBy);
 
-//                connection.set(city[0].replace("\"", ""), city[8].replace("\"", ""));
+
+                RedisCommands<String, String> commands = connection.sync();//开启同步操作
+                String key = city[0].replace("\"", "");
+                String value = city[8].replace("\"", "");
+
+                System.out.println("key: " + key + ", value:" + value);
+                commands.set(key, value);
             }
 
         } catch (IOException e) {
